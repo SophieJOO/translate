@@ -545,12 +545,16 @@ def collect_figures(
                 crop.y1 = min(pdf[page_index].rect.height, crop.y1 + 2)
                 filename = safe_filename(caption_filename_text(caption), ".png")
                 path = make_unique(image_dir / filename, seen_paths)
-                pix = pdf[page_index].get_pixmap(
-                    matrix=fitz.Matrix(zoom, zoom),
-                    clip=crop,
-                    alpha=False,
-                )
-                pix.save(path)
+                try:
+                    pix = pdf[page_index].get_pixmap(
+                        matrix=fitz.Matrix(zoom, zoom),
+                        clip=crop,
+                        alpha=False,
+                    )
+                    pix.save(path)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"skipped image on page {page_index + 1}: {exc}")
+                    continue
                 link_name = f"{image_subdir}/{path.name}" if image_subdir else path.name
                 figures.append(Figure(page_index, col, crop.y0, caption, fig_no, link_name))
                 if fig_no:
@@ -561,12 +565,16 @@ def collect_figures(
                 continue
             filename = safe_filename(f"page {page_index + 1} image {i + 1}", ".png")
             path = make_unique(image_dir / filename, seen_paths)
-            pix = pdf[page_index].get_pixmap(
-                matrix=fitz.Matrix(zoom, zoom),
-                clip=rect,
-                alpha=False,
-            )
-            pix.save(path)
+            try:
+                pix = pdf[page_index].get_pixmap(
+                    matrix=fitz.Matrix(zoom, zoom),
+                    clip=rect,
+                    alpha=False,
+                )
+                pix.save(path)
+            except Exception as exc:  # noqa: BLE001
+                print(f"skipped image on page {page_index + 1}: {exc}")
+                continue
             col = 0 if rect.x0 < pdf[page_index].rect.width * 0.5 else 1
             link_name = f"{image_subdir}/{path.name}" if image_subdir else path.name
             figures.append(Figure(page_index, col, rect.y0, "", None, link_name))
