@@ -1,0 +1,4 @@
+pymupdf>=1.26
+pypdf>=6.0
+beautifulsoup4>=4.13
+lxml>=6.0

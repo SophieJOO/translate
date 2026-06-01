@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+obsidian_export/
+*_test/
+_translation_jobs/
